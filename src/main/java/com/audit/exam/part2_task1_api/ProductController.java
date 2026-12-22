@@ -6,26 +6,28 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.math.BigDecimal;
+
 /**
  * Bài 1: Đoạn code dưới đây đang vi phạm nhiều nguyên tắc thiết kế API và kiến trúc.
  * 1. Liệt kê ít nhất 4 vấn đề vào file ISSUES.md.
  * 2. Refactor lại theo chuẩn RESTful và phân tầng Controller -> Service -> Repository.
  */
 @RestController
-@RequestMapping("/users")
-public class UserController {
+@RequestMapping("/products")
+public class ProductController {
 
     @Autowired
-    private UserRepository userRepository;
+    private ProductRepository productRepository;
 
-    @PostMapping("/create")
-    public User createUser(@RequestBody User user) {
-        if (user.getEmail() == null || user.getEmail().isEmpty()) {
+    @PostMapping("/add")
+    public Product addProduct(@RequestBody Product product) {
+        if (product.getPrice() == null || product.getPrice().compareTo(BigDecimal.ZERO) <= 0) {
             return null;
         }
-        if (userRepository.existsByEmail(user.getEmail())) {
-            throw new RuntimeException("Email da ton tai");
+        if (productRepository.existsBySku(product.getSku())) {
+            throw new RuntimeException("SKU da ton tai");
         }
-        return userRepository.save(user);
+        return productRepository.save(product);
     }
 }

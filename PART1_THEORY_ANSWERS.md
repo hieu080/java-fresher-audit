@@ -7,7 +7,7 @@
 ## 1. Java Core (12 điểm)
 
 ### Câu 1:
-Phân biệt `ArrayList` và `LinkedList`. Trong dự án REST API thông thường (lấy danh sách từ DB rồi trả về JSON), nên dùng loại nào? Vì sao?
+Phân biệt `String` và `StringBuilder`. Khi cần nối chuỗi trong một vòng lặp lớn (ví dụ lặp 10.000 lần), nên dùng loại nào? Vì sao?
 
 **Trả lời:**
 > 
@@ -15,7 +15,7 @@ Phân biệt `ArrayList` và `LinkedList`. Trong dự án REST API thông thư�
 ---
 
 ### Câu 2:
-Điều gì xảy ra nếu bạn override `equals()` nhưng **không** override `hashCode()` khi đưa object đó làm key trong `HashMap` hoặc phần tử trong `HashSet`?
+Phân biệt `Checked Exception` và `Unchecked Exception`. Cho ví dụ mỗi loại và nêu lý do tại sao không nên viết `catch (Exception e) {}` trống (nuốt exception)?
 
 **Trả lời:**
 > 
@@ -23,13 +23,7 @@ Phân biệt `ArrayList` và `LinkedList`. Trong dự án REST API thông thư�
 ---
 
 ### Câu 3:
-Cho đoạn code sau, kết quả in ra là gì và tại sao?
-```java
-String s1 = "hello";
-String s2 = new String("hello");
-System.out.println(s1 == s2);
-System.out.println(s1.equals(s2));
-```
+`Optional` trong Java 8 dùng để làm gì? Phân biệt `orElse(...)` và `orElseThrow(...)` khi lấy dữ liệu từ `Repository`.
 
 **Trả lời:**
 > 
@@ -39,7 +33,7 @@ System.out.println(s1.equals(s2));
 ## 2. Spring Boot & RESTful API (8 điểm)
 
 ### Câu 4:
-Tại sao trong Spring Boot người ta khuyến khích dùng **Constructor Injection** thay vì Field Injection (`@Autowired` trực tiếp lên field)?
+Phân biệt `@Component`, `@Service`, và `@Repository` trong Spring Boot.
 
 **Trả lời:**
 > 
@@ -47,7 +41,7 @@ Tại sao trong Spring Boot người ta khuyến khích dùng **Constructor Inje
 ---
 
 ### Câu 5:
-Tại sao không nên dùng trực tiếp **Entity** làm request body / response body cho API mà phải tách ra **DTO**?
+Khi thiết kế REST API, phân biệt `PUT` và `PATCH`. Nêu ý nghĩa ngắn gọn của các HTTP Status Code sau: `201`, `400`, `404`, `409`, `500`.
 
 **Trả lời:**
 > 
@@ -57,7 +51,7 @@ Tại sao không nên dùng trực tiếp **Entity** làm request body / respons
 ## 3. Database & JPA/Hibernate (8 điểm)
 
 ### Câu 6:
-Phân biệt `FetchType.LAZY` và `FetchType.EAGER`. Lỗi **N+1 query** là gì và nêu 1 cách khắc phục trong Spring Data JPA.
+Trong SQL, phân biệt `WHERE` và `HAVING`. Khi nào bắt buộc phải dùng `HAVING`?
 
 **Trả lời:**
 > 
@@ -65,7 +59,7 @@ Phân biệt `FetchType.LAZY` và `FetchType.EAGER`. Lỗi **N+1 query** là gì
 ---
 
 ### Câu 7:
-Mặc định `@Transactional` của Spring sẽ rollback khi gặp loại Exception nào (`Checked` hay `Unchecked`)? Nếu muốn rollback cho cả `Checked Exception` thì cấu hình thế nào?
+`Index` trong Database là gì? Tại sao đánh Index giúp `SELECT` nhanh hơn nhưng nếu lạm dụng nhiều Index trên một bảng lại gây chậm cho `INSERT`/`UPDATE`?
 
 **Trả lời:**
 > 
@@ -75,7 +69,7 @@ Mặc định `@Transactional` của Spring sẽ rollback khi gặp loại Excep
 ## 4. Công cụ & Quy trình dự án (8 điểm)
 
 ### Câu 8:
-Khi đang code ở nhánh `feature/login` và muốn lấy code mới nhất từ nhánh `develop` về để xử lý conflict trước khi tạo Pull Request, bạn sẽ dùng những lệnh Git nào?
+Khi `git merge` hoặc `git pull` gặp **merge conflict**, Git sẽ đánh dấu file bị xung đột bằng các ký tự `<<<<<<<`, `=======`, `>>>>>>>`. Hãy giải thích ý nghĩa của từng đoạn đó và nêu các bước lệnh Git để hoàn tất sau khi sửa xong conflict.
 
 **Trả lời:**
 > 
@@ -83,7 +77,7 @@ Khi đang code ở nhánh `feature/login` và muốn lấy code mới nhất t�
 ---
 
 ### Câu 9:
-Khi ứng dụng trên server báo lỗi `NullPointerException` ở log, bạn cần đọc thông tin gì trong **Stacktrace** để xác định nhanh vị trí lỗi?
+Tại sao trong dự án thực tế không được dùng `System.out.println()` để ghi log mà phải dùng Logger (như `@Slf4j` / `Logback`)?
 
 **Trả lời:**
 > 
@@ -93,9 +87,9 @@ Khi ứng dụng trên server báo lỗi `NullPointerException` ở log, bạn c
 ## 5. Clean Code (4 điểm)
 
 ### Câu 10:
-Xem hàm `calc(int t, double p)` trong `src/main/java/com/audit/exam/part1_cleancode/DiscountCalculator.java`.
+Xem hàm `check(...)` trong `src/main/java/com/audit/exam/part1_cleancode/OrderValidator.java`.
 1. Chỉ ra ít nhất **3 điểm vi phạm Clean Code** ở dưới đây.
-2. Refactor trực tiếp code trong file `DiscountCalculator.java`.
+2. Refactor trực tiếp code trong file `OrderValidator.java`.
 
 **Trả lời (3+ điểm vi phạm):**
 > 
