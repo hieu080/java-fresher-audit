@@ -7,22 +7,22 @@ package com.audit.exam.part1_cleancode;
  */
 public class OrderValidator {
 
-    public boolean check(String c, String t, double a) {
+    public boolean checkOrderValidator(String orders, String type, double amount) {
         try {
-            if (c != null && !c.trim().isEmpty()) {
-                if (t != null && !t.trim().isEmpty()) {
-                    if (t.equals("VIP")) {
-                        if (a >= 100000) {
-                            return true;
-                        }
-                    } else {
-                        if (a >= 200000) {
-                            return true;
-                        }
-                    }
-                }
+            if (orders == null || orders.trim().isEmpty()){
+                return false;
+            }
+            if (type == null || type.trim().isEmpty()){
+                return false;
+            }
+            if ("VIP".equals(type) && amount >= 100000){
+                return true;
+            }
+            if (!"VIP".equals(type) && amount >= 200000){
+                return true;
             }
         } catch (Exception e) {
+            throw new RuntimeException(e);
         }
         return false;
     }

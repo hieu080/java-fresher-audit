@@ -40,6 +40,7 @@ public class StockService {
         productRepository.save(product);
 
         try {
+            // khi nem ra RuntimeException co rollback
             sendNotification(productId);
         } catch (RuntimeException ex) {
             log.error("Failed to send notification for product {}", productId, ex);

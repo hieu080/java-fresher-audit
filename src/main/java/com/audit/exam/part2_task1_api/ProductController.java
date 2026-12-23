@@ -1,10 +1,10 @@
 package com.audit.exam.part2_task1_api;
 
+import com.audit.exam.ApiResponse;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 
@@ -16,18 +16,16 @@ import java.math.BigDecimal;
 @RestController
 @RequestMapping("/products")
 public class ProductController {
+    private final ProductService productService;
 
-    @Autowired
-    private ProductRepository productRepository;
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
-    @PostMapping("/add")
-    public Product addProduct(@RequestBody Product product) {
-        if (product.getPrice() == null || product.getPrice().compareTo(BigDecimal.ZERO) <= 0) {
-            return null;
-        }
-        if (productRepository.existsBySku(product.getSku())) {
-            throw new RuntimeException("SKU da ton tai");
-        }
-        return productRepository.save(product);
+
+    @PostMapping()
+    @ResponseStatus(HttpStatus.CREATED)
+    public ApiResponse<ProductResponse> addProduct(@RequestBody @Valid ProductRequest request) {
+        return new ApiResponse<>(1000,productService.addProduct(request), "Tao Product moi thanh cong" );
     }
 }

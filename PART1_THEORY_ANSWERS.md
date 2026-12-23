@@ -10,8 +10,7 @@
 Phân biệt `String` và `StringBuilder`. Khi cần nối chuỗi trong một vòng lặp lớn (ví dụ lặp 10.000 lần), nên dùng loại nào? Vì sao?
 
 **Trả lời:**
-> 
-
+String là bất biến khi đã nối chuỗi sẽ tạo ra chuỗi mới còn StringBuilder thì không nên khi nối chuỗi trong một vòng lặp lớn nên dùng StringBuilder
 ---
 
 ### Câu 2:
@@ -19,7 +18,10 @@ Phân biệt `Checked Exception` và `Unchecked Exception`. Cho ví dụ mỗi l
 
 **Trả lời:**
 > 
-
+Checked Exception là bắt buộc phải xử lý try-catch hoặc throws, còn Unchecked Exception thì không bắt buộc
+Checked Exception: IOException
+Unchecked Exception: NullPointException
+Không nên nuốt exception vì  ,trong Trasaction không trả lỗi sẽ không rollback
 ---
 
 ### Câu 3:
@@ -27,7 +29,8 @@ Phân biệt `Checked Exception` và `Unchecked Exception`. Cho ví dụ mỗi l
 
 **Trả lời:**
 > 
-
+Optional là tạo ra một hộp rỗng
+orElse() vẫn thực hiện hàm bên trong còn orElsethrow chỉ thực hiện khi đối tượng rỗng
 ---
 
 ## 2. Spring Boot & RESTful API (8 điểm)
@@ -37,7 +40,7 @@ Phân biệt `@Component`, `@Service`, và `@Repository` trong Spring Boot.
 
 **Trả lời:**
 > 
-
+Component là Bean chung chung, Service là bean tầng xử lý nghiệp vụ, Repository là bean tầng dữ liệu, chuyển lỗi Database sang exception cho spring
 ---
 
 ### Câu 5:
@@ -45,7 +48,8 @@ Khi thiết kế REST API, phân biệt `PUT` và `PATCH`. Nêu ý nghĩa ngắn
 
 **Trả lời:**
 > 
-
+PUT: thay thế toàn bộ dữ liệu đích, PATCH chỉ thay thế một phần
+201: created (tạo mới thành công), 400: bad request( dữ liệu lên sai), 404: not found(không tìm thấy dữ liệu), 409: conflict(xung đột) ,500:internal server error (lỗi phía server)
 ---
 
 ## 3. Database & JPA/Hibernate (8 điểm)
@@ -55,7 +59,8 @@ Trong SQL, phân biệt `WHERE` và `HAVING`. Khi nào bắt buộc phải dùng
 
 **Trả lời:**
 > 
-
+Where là lọc dữ liệu trước khi gom nhóm, Having là lọc dữ liệu sau khi đã dùng having(gom nhóm)
+bắt buộc dùng Having khi cần xử lý nhóm dữ liệu như tính tổng, đếm, tính trung bình,...
 ---
 
 ### Câu 7:
@@ -63,7 +68,7 @@ Trong SQL, phân biệt `WHERE` và `HAVING`. Khi nào bắt buộc phải dùng
 
 **Trả lời:**
 > 
-
+Index trong DB giống như danh mục, đánh index giúp select nhanh hơn vì index trỏ nhanh về dữ liệu, nhưng khi thêm sẽ gây chậm
 ---
 
 ## 4. Công cụ & Quy trình dự án (8 điểm)
@@ -73,7 +78,16 @@ Khi `git merge` hoặc `git pull` gặp **merge conflict**, Git sẽ đánh dấ
 
 **Trả lời:**
 > 
-
+`<<<<<<<`HEAD
+Phần code của bạn
+`=======`
+Phần code của người kia
+`>>>>>>>`
+Các lệnh git sau khi sửa conflict xong  
+git add .
+git commit -m ""
+git push
+Tạo Pull Request
 ---
 
 ### Câu 9:
@@ -81,7 +95,7 @@ Tại sao trong dự án thực tế không được dùng `System.out.println()
 
 **Trả lời:**
 > 
-
+Vì Logger có mức, thời gian, và ghi được ra file
 ---
 
 ## 5. Clean Code (4 điểm)
@@ -93,3 +107,7 @@ Xem hàm `check(...)` trong `src/main/java/com/audit/exam/part1_cleancode/OrderV
 
 **Trả lời (3+ điểm vi phạm):**
 > 
+tên hàm check, các biến chưa có ý nghĩa
+nuốt exception
+if-else lồng nhau nhiều
+dùng equals() phải để giá trị cố định equals 

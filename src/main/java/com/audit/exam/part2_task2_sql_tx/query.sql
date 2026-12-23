@@ -10,3 +10,8 @@
 
 -- Viết câu SQL của bạn ở dưới đây:
 
+select c.name as category_name, count(p.id) as product_count from categories c
+join products p on c.id = p.category_id
+group by c.name, p.id
+having count(p.id) > 2
+order by product_count asc
