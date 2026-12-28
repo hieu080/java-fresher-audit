@@ -1,4 +1,4 @@
-# BÀI TEST AUDIT INTERN LÊN FRESHER – BACKEND JAVA
+# BÀI TEST AUDIT INTERN LÊN FRESHER – BACKEND JAVA (ĐỀ 3)
 
 - **Thời gian làm bài:** 100 phút
 - **Tổng điểm:** 100 điểm
@@ -9,8 +9,8 @@
 ## HƯỚNG DẪN LÀM BÀI
 
 1. Mở project bằng **IntelliJ IDEA** (chọn `pom.xml` để load Maven dependencies).
-2. Không sử dụng AI để sinh code. Bạn có thể chạy ứng dụng (`AuditExamApplication`) hoặc chạy Unit Test trực tiếp trên IDE để tự kiểm tra bài làm.
-3. Làm bài trực tiếp vào các file được chỉ định dưới đây:
+2. Không sử dụng AI để sinh code. Hãy đảm bảo **code biên dịch được, chạy thử App hoặc Unit Test có sẵn** trước khi commit & push.
+3. Tạo nhánh riêng từ `exam-v3` (ví dụ: `audit-Toan-v3`) để nộp bài. Không xóa file `.gitignore`.
 
 ---
 
@@ -19,35 +19,35 @@
 ### PHẦN 1: KIẾN THỨC NỀN TẢNG & CLEAN CODE (40 điểm)
 - **Câu 1 – Câu 9 (36 điểm):** Mở file `PART1_THEORY_ANSWERS.md` và điền câu trả lời ngắn gọn, đúng trọng tâm.
 - **Câu 10 – Clean Code (4 điểm):**
-  - Mở `src/main/java/com/audit/exam/part1_cleancode/DiscountCalculator.java`.
-  - Chỉ ra ít nhất **3 điểm vi phạm Clean Code** (ghi vào phần Câu 10 trong `PART1_THEORY_ANSWERS.md`) và **refactor trực tiếp** code trong class `DiscountCalculator.java` cho sạch, dễ bảo trì hơn.
+  - Mở `src/main/java/com/audit/exam/part1_cleancode/OrderRanker.java`.
+  - Chỉ ra ít nhất **3 điểm chưa tốt về Clean Code** (ghi vào phần Câu 10 trong `PART1_THEORY_ANSWERS.md`) và **viết lại** code trong class `OrderRanker.java` cho gọn, dễ đọc hơn.
 
 ---
 
 ### PHẦN 2: TÌNH HUỐNG & THỰC HÀNH (60 điểm)
 
-#### Bài 1: Thiết kế API & Clean Code (20 điểm)
+#### Bài 1: API CRUD cơ bản (25 điểm)
 Package: `com.audit.exam.part2_task1_api`
-1. Xem code hiện tại trong `UserController.java`, liệt kê ít nhất **4 vấn đề** về thiết kế API, kiến trúc hoặc xử lý lỗi vào file `ISSUES.md` *(8 điểm)*.
-2. Refactor lại chức năng tạo User theo chuẩn **RESTful** và phân tầng `Controller -> Service -> Repository` *(12 điểm)*:
-   - Tách **Request DTO** / **Response DTO** (không dùng Entity làm input/output API).
-   - Có **Validation** (`@Valid`, `@NotBlank`, `@Email`...).
-   - Dùng đúng **HTTP Status Code** (`201 Created`, `400 Bad Request`, `409 Conflict`...).
-   - Có xử lý lỗi tập trung (`@RestControllerAdvice` / `@ExceptionHandler`).
+1. Xem code hiện tại trong `BookController.java`, liệt kê ít nhất **3 vấn đề** về thiết kế API, kiến trúc hoặc xử lý lỗi vào file `ISSUES.md` *(6 điểm)*.
+2. Hoàn thiện chức năng tạo và lấy chi tiết Book theo chuẩn **RESTful** và phân tầng `Controller -> Service -> Repository` *(19 điểm)*:
+   - Tạo `CreateBookRequest` (có `@Valid`, `@NotBlank`, `@Positive`...) và `BookResponse` (trả về `id`, `title`, `authorName`, `price`, `available`).
+   - Tạo `BookService` (dùng Constructor Injection) với 2 hàm:
+     - `createBook(CreateBookRequest request)`: tạo `new Book()`, lưu vào DB, trả về `BookResponse`.
+     - `getBookById(Long id)`: tìm theo `id`, nếu không thấy thì ném `BookNotFoundException` (đã có sẵn class này).
+   - Sửa `BookController` gọi `BookService`:
+     - `POST /books` trả về HTTP Status `201 Created`.
+     - `GET /books/{id}` trả về HTTP Status `200 OK`.
+   - Bổ sung `@RestControllerAdvice` xử lý `BookNotFoundException` (trả `404 Not Found`) và lỗi validation (trả `400 Bad Request`).
 
-#### Bài 2: SQL & JPA Transaction (20 điểm)
+#### Bài 2: SQL cơ bản & Đọc/Sửa Bug (20 điểm)
 Package: `com.audit.exam.part2_task2_sql_tx`
-1. **SQL (10 điểm):** Mở file `query.sql` và viết câu lệnh SQL lấy ra tên phòng ban (`department_name`) và **tổng lương** của từng phòng ban, chỉ hiển thị những phòng ban có tổng lương lớn hơn `50,000,000`, sắp xếp giảm dần theo tổng lương.
+1. **SQL cơ bản (10 điểm):** Mở file `query.sql` và viết câu lệnh SQL lấy ra tên sách (`title`), giá (`price`) và tên tác giả (`author_name`) của những cuốn sách có giá **từ `100,000` trở lên** (`price >= 100000`), sắp xếp theo **giá tăng dần**.
    *(Bạn có thể chạy `AuditExamApplication` và truy cập `http://localhost:8085/h2-console` với JDBC URL `jdbc:h2:mem:auditdb` để test câu SQL trên dữ liệu mẫu ở `data.sql`).*
-2. **Transaction (10 điểm):** Mở `SalaryService.java`, đọc hàm `transferSalary(...)`:
-   - Giải thích (ngay trong comment của file hoặc `PART1_THEORY_ANSWERS.md`): Nếu bước ghi log ném ra `IOException`, tiền của `fromEmpId` có bị trừ mất không? Vì sao?
-   - Sửa code trong `SalaryService.java` để đảm bảo toàn vẹn dữ liệu.
+2. **Đọc & Sửa Bug (10 điểm):** Mở `LibraryService.java`, đọc hàm `borrowBook(Long bookId)`:
+   - Hàm đang có **2 lỗi logic / Transaction** khiến dữ liệu có thể bị sai. Hãy tìm, giải thích ngắn gọn ngay trong comment của file và sửa lại code cho đúng.
 
-#### Bài 3: Java 8 Stream & Unit Test (20 điểm)
-1. **Java 8 Stream (10 điểm):**
-   - Mở `src/main/java/com/audit/exam/part2_task3_stream/OrderCalculator.java`.
-   - Hoàn thiện hàm `calculatePaidTotal(List<Order> orders)` bằng `Stream API` để tính tổng `amount` của các đơn hàng có `status` là `"PAID"` (xử lý an toàn nếu list rỗng, `null`, hoặc phần tử có `amount`/`status` bị `null`).
-   - Chạy `OrderCalculatorTest.java` để kiểm chứng kết quả.
-2. **Unit Test (10 điểm):**
-   - Mở `src/test/java/com/audit/exam/part2_task1_api/UserServiceTest.java`.
-   - Viết Unit Test (JUnit 5 + Mockito) cho `UserService.createUser(...)` ở Bài 1 trong trường hợp **email đã tồn tại** (kiểm tra hàm ném ra đúng Exception mong muốn và **không** gọi `userRepository.save(...)`).
+#### Bài 3: Java 8 Stream (15 điểm)
+- Mở `src/main/java/com/audit/exam/part2_task3_stream/BookCalculator.java`.
+- Hoàn thiện hàm `getAvailableBookTitles(List<BookItem> books)` bằng `Stream API` để lọc ra các cuốn sách đang `available == true`, trả về danh sách tên sách (`List<String>`).
+- Yêu cầu: Xử lý an toàn nếu danh sách `null`/rỗng hoặc có phần tử/`title` bị `null`.
+- Bấm **Run** file `src/test/java/com/audit/exam/part2_task3_stream/BookCalculatorTest.java` để kiểm tra kết quả (không cần tự viết thêm Unit Test).

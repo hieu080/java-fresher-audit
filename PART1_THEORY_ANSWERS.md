@@ -7,7 +7,7 @@
 ## 1. Java Core (12 điểm)
 
 ### Câu 1:
-Phân biệt `ArrayList` và `LinkedList`. Trong dự án REST API thông thường (lấy danh sách từ DB rồi trả về JSON), nên dùng loại nào? Vì sao?
+Phân biệt `List` và `Set` trong Java Collections. Khi nào nên dùng `Set`?
 
 **Trả lời:**
 > 
@@ -15,7 +15,7 @@ Phân biệt `ArrayList` và `LinkedList`. Trong dự án REST API thông thư�
 ---
 
 ### Câu 2:
-Điều gì xảy ra nếu bạn override `equals()` nhưng **không** override `hashCode()` khi đưa object đó làm key trong `HashMap` hoặc phần tử trong `HashSet`?
+`NullPointerException` (NPE) là gì? Nêu ít nhất **2 cách** thường dùng để phòng tránh lỗi NPE khi viết code Java.
 
 **Trả lời:**
 > 
@@ -23,13 +23,7 @@ Phân biệt `ArrayList` và `LinkedList`. Trong dự án REST API thông thư�
 ---
 
 ### Câu 3:
-Cho đoạn code sau, kết quả in ra là gì và tại sao?
-```java
-String s1 = "hello";
-String s2 = new String("hello");
-System.out.println(s1 == s2);
-System.out.println(s1.equals(s2));
-```
+Trong cấu trúc `try - catch - finally`, khối `finally` dùng để làm gì? Nếu bên trong khối `try` có lệnh `return` thì khối `finally` có chạy không?
 
 **Trả lời:**
 > 
@@ -39,7 +33,7 @@ System.out.println(s1.equals(s2));
 ## 2. Spring Boot & RESTful API (8 điểm)
 
 ### Câu 4:
-Tại sao trong Spring Boot người ta khuyến khích dùng **Constructor Injection** thay vì Field Injection (`@Autowired` trực tiếp lên field)?
+Mô tả ngắn gọn luồng đi cơ bản của 1 request trong Spring Boot (`Controller -> Service -> Repository`) và nhiệm vụ chính của từng tầng.
 
 **Trả lời:**
 > 
@@ -47,17 +41,17 @@ Tại sao trong Spring Boot người ta khuyến khích dùng **Constructor Inje
 ---
 
 ### Câu 5:
-Tại sao không nên dùng trực tiếp **Entity** làm request body / response body cho API mà phải tách ra **DTO**?
+Nêu ý nghĩa của 4 HTTP Method (`GET`, `POST`, `PUT`, `DELETE`) và 4 HTTP Status Code cơ bản (`200`, `201`, `400`, `404`).
 
 **Trả lời:**
 > 
 
 ---
 
-## 3. Database & JPA/Hibernate (8 điểm)
+## 3. Database & JPA (8 điểm)
 
 ### Câu 6:
-Phân biệt `FetchType.LAZY` và `FetchType.EAGER`. Lỗi **N+1 query** là gì và nêu 1 cách khắc phục trong Spring Data JPA.
+Phân biệt `INNER JOIN` và `LEFT JOIN` trong SQL.
 
 **Trả lời:**
 > 
@@ -65,17 +59,17 @@ Phân biệt `FetchType.LAZY` và `FetchType.EAGER`. Lỗi **N+1 query** là gì
 ---
 
 ### Câu 7:
-Mặc định `@Transactional` của Spring sẽ rollback khi gặp loại Exception nào (`Checked` hay `Unchecked`)? Nếu muốn rollback cho cả `Checked Exception` thì cấu hình thế nào?
+Trong JPA, các annotation `@Entity`, `@Table`, `@Id`, `@GeneratedValue` dùng để làm gì?
 
 **Trả lời:**
 > 
 
 ---
 
-## 4. Công cụ & Quy trình dự án (8 điểm)
+## 4. Git & Debug (8 điểm)
 
 ### Câu 8:
-Khi đang code ở nhánh `feature/login` và muốn lấy code mới nhất từ nhánh `develop` về để xử lý conflict trước khi tạo Pull Request, bạn sẽ dùng những lệnh Git nào?
+Giải thích ngắn gọn tác dụng của các lệnh Git cơ bản sau: `git status`, `git pull`, `git checkout -b <tên-nhánh>`, `git add`, `git commit`, `git push`.
 
 **Trả lời:**
 > 
@@ -83,7 +77,7 @@ Khi đang code ở nhánh `feature/login` và muốn lấy code mới nhất t�
 ---
 
 ### Câu 9:
-Khi ứng dụng trên server báo lỗi `NullPointerException` ở log, bạn cần đọc thông tin gì trong **Stacktrace** để xác định nhanh vị trí lỗi?
+Khi gọi một API và bị báo lỗi `500 Internal Server Error`, bạn sẽ kiểm tra những thông tin gì trên Console / IDE để tìm ra nguyên nhân?
 
 **Trả lời:**
 > 
@@ -93,9 +87,9 @@ Khi ứng dụng trên server báo lỗi `NullPointerException` ở log, bạn c
 ## 5. Clean Code (4 điểm)
 
 ### Câu 10:
-Xem hàm `calc(int t, double p)` trong `src/main/java/com/audit/exam/part1_cleancode/DiscountCalculator.java`.
-1. Chỉ ra ít nhất **3 điểm vi phạm Clean Code** ở dưới đây.
-2. Refactor trực tiếp code trong file `DiscountCalculator.java`.
+Xem hàm `rank(...)` trong `src/main/java/com/audit/exam/part1_cleancode/OrderRanker.java`.
+1. Chỉ ra ít nhất **3 điểm chưa tốt về Clean Code** ở dưới đây.
+2. Viết lại code trong file `OrderRanker.java` cho gọn, dễ đọc hơn.
 
-**Trả lời (3+ điểm vi phạm):**
+**Trả lời (3+ điểm chưa tốt):**
 > 

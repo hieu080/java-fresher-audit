@@ -3,8 +3,8 @@ package com.audit.exam.part2_task2_sql_tx;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "departments")
-public class Department {
+@Table(name = "authors")
+public class Author {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -13,7 +13,7 @@ public class Department {
     @Column(nullable = false)
     private String name;
 
-    public Department() {
+    public Author() {
     }
 
     public Long getId() {
