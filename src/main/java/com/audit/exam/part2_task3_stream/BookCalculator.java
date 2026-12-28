@@ -1,7 +1,6 @@
 package com.audit.exam.part2_task3_stream;
-
-import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Bài 3: Java 8 Stream API
@@ -14,6 +13,15 @@ public class BookCalculator {
      */
     public List<String> getAvailableBookTitles(List<BookItem> books) {
         // TODO: Implement using Java 8 Stream API
-        return Collections.emptyList();
+
+        if (books == null){
+            return List.of();
+        }
+        return books.stream()
+                .filter(Objects::nonNull)
+                .filter(BookItem::isAvailable)
+                .map(BookItem::getTitle)
+                .filter(Objects::nonNull)
+                .toList();
     }
 }

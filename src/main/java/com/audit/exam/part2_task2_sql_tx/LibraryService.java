@@ -17,7 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * Yêu cầu:
  * - Giải thích ngắn gọn hậu quả của 2 lỗi trên ngay tại đây:
- *   ...
+ *   không kiểm tra trạng thái sách có thể dẫn tới người dùng mượn phải sách đã bị người khác mượn ,Hàm không nuốt excetion nên không rollback khiến book có id là bookId bị lưu thành Available = false
  * - Sửa lại code hàm borrowBook() cho đúng.
  */
 @Service
@@ -35,6 +35,9 @@ public class LibraryService {
     public void borrowBook(Long bookId) {
         Book book = bookRepository.findById(bookId)
                 .orElseThrow(() -> new BookNotFoundException("Book not found: " + bookId));
+        if (!book.isAvailable()){
+            return;
+        }
 
         book.setAvailable(false);
         bookRepository.save(book);
@@ -43,6 +46,7 @@ public class LibraryService {
             recordBorrowHistory(bookId);
         } catch (RuntimeException ex) {
             log.error("Failed to record borrow history for book {}", bookId, ex);
+            throw ex;
         }
     }
 

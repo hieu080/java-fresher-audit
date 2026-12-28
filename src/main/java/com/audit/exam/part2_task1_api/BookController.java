@@ -1,6 +1,8 @@
 package com.audit.exam.part2_task1_api;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import com.audit.exam.ApiResponse;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -11,17 +13,23 @@ import java.math.BigDecimal;
  * 2. Refactor lại theo chuẩn RESTful và phân tầng Controller -> Service -> Repository.
  */
 @RestController
-@RequestMapping("/books")
+@RequestMapping("api/books")
 public class BookController {
 
-    @Autowired
-    private BookRepository bookRepository;
+    private final BookService bookService;
 
-    @PostMapping("/create")
-    public Book createBook(@RequestBody Book book) {
-        if (book.getPrice() == null || book.getPrice().compareTo(BigDecimal.ZERO) <= 0) {
-            return null;
-        }
-        return bookRepository.save(book);
+    public BookController(BookService bookService) {
+        this.bookService = bookService;
+    }
+
+    @PostMapping()
+    @ResponseStatus(HttpStatus.CREATED)
+    public ApiResponse<BookResponse> createBook(@RequestBody @Valid BookRequest request) {
+        return new ApiResponse<>(201, bookService.createdBook(request),"Tao moi thanh cong");
+    }
+    @GetMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public ApiResponse<BookResponse> getBookById(@PathVariable Long id){
+        return new ApiResponse<>(200,bookService.getBookById(id), "Lay du lieu thanh cong");
     }
 }
